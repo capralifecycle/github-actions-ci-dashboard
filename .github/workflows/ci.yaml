@@ -5,7 +5,6 @@ on:
       - "**"
 
 env:
-  APPLICATION_NAME: "GitHubActionsCiDashboard"
   CDK_ECR_TAG_NAME: "GitHubActionsCiDashboard"
   BUILD_FAILURE_SLACK_CHANNEL: "#experiments-dev-info"
 
@@ -92,13 +91,10 @@ jobs:
 
       - uses: capralifecycle/actions-lib/generate-tag@5d4864044f1ddd68dae807787eeb31c7ca77a9f1 # v1.22.7
         id: tag
-        with:
-          tag-prefix: "${{ env.APPLICATION_NAME }}"
 
       - name: build and conditionally push docker image
         env:
-          ECR_REPOSITORY_URI: "${{ steps.config.outputs.accountId }}.dkr.ecr.eu-west-1.amazonaws.com/${{ steps.config.outputs.ecrRepository }}"
-          ECR_SERVICE_REPOSITORY_URI: "${{ steps.config.outputs.accountId }}.dkr.ecr.eu-west-1.amazonaws.com/services/${{ github.event.repository.name }}"
+          ECR_REPOSITORY_URI: "${{ steps.config.outputs.accountId }}.dkr.ecr.eu-west-1.amazonaws.com/services/${{ github.event.repository.name }}"
           DEFAULT_TAG: "${{ steps.tag.outputs.tag }}"
           CONDITIONAL_PUSH: "${{ github.ref == format('refs/heads/{0}', github.event.repository.default_branch) }}"
           GIT_COMMIT_SHA: "${{ github.sha }}"
@@ -107,8 +103,6 @@ jobs:
           if [ "$CONDITIONAL_PUSH" = "true" ]; then
             docker tag "$image_id" "$ECR_REPOSITORY_URI:$DEFAULT_TAG"
             docker push "$ECR_REPOSITORY_URI:$DEFAULT_TAG"
-            docker tag "$image_id" "$ECR_SERVICE_REPOSITORY_URI:$DEFAULT_TAG"
-            docker push "$ECR_SERVICE_REPOSITORY_URI:$DEFAULT_TAG"
           fi
 
       - name: trigger production deployment pipelines
