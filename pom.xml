@@ -59,6 +59,7 @@
     <logback-classic.version>1.6.8</logback-classic.version>
     <logstash-logback-encoder.version>9.0</logstash-logback-encoder.version>
     <http4k.version>6.61.0.0</http4k.version>
+    <netty.version>4.1.142.Final</netty.version>
     <postgresql.version>42.7.15</postgresql.version>
     <hikari-connectionpool.version>7.1.0</hikari-connectionpool.version>
     <jdbi.version>3.55.0</jdbi.version>
@@ -117,6 +118,14 @@
       </dependency>
 
       <!-- App -->
+      <!-- Force transitive Netty, pulled in via the AWS SDK's netty-nio-client, to a patched version. -->
+      <dependency>
+        <groupId>io.netty</groupId>
+        <artifactId>netty-bom</artifactId>
+        <version>${netty.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
       <dependency>
         <groupId>org.http4k</groupId>
         <artifactId>http4k-bom</artifactId>
