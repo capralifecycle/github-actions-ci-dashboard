@@ -1,4 +1,4 @@
-FROM azul-zulu:25.38-25.0.5.1-jre-headless-alpine3.23@sha256:668eb9149588e2b0321fac071c254626087c7d373f574d395954cfa6d4aa50db
+FROM azul-zulu:27.30-27.0.1.1-jre-headless-alpine3.23@sha256:1485ac6ea429e61fad25da368a91267095dcd96453e70b97ffa159408bf496d0
 
 RUN apk upgrade --no-cache && apk add --no-cache bind-tools
 RUN set -eux; \
